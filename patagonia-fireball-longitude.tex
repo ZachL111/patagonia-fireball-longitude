@@ -1,0 +1,483 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={The longitude of the 28 April 2025 fireball from lightning mapper data},
+    pdfsubject={Meteoroids and weather satellites},
+    pdfkeywords={fireball, bolide, CNEOS, Geostationary Lightning Mapper, GOES-19, Patagonia}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=10000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+
+\theoremstyle{definition}
+\newtheorem{result}{Result}[section]
+\newcommand{\degr}{^\circ}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{The longitude of the 28 April 2025 fireball}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries The Longitude of the 28 April 2025\\[3pt]
+      Fireball from Lightning Mapper Data\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+The public fireball list of NASA's Center for Near Earth Object Studies (CNEOS) places the
+0.12~kt event of 28 April 2025, 15:01:15 UT, at $45.1\degr$S, $67.3\degr$E, over the
+southern Indian Ocean. At that time the lightning mapper on the weather satellite GOES-19,
+which cannot see the listed position, recorded a flash of 0.46~s over Patagonia. Corrected
+for the listed altitude of 31.4~km, the flash lies at $45.21\degr$S, $67.26\degr$W, 13~km
+from the listed position with W in place of E. The same correction leaves a median distance
+of 8~km for 107 other fireballs. The flash is ordinary in length and brightness, but peaks
+as early as only 8 of 157 others, which is unexplained. In 419 views of positions with
+changed letters we found this flash only, where 0.0055 (very probably at most 0.014) are
+expected by chance. Cloud images rule out lightning. NASA's list of fireballs seen by the
+lightning mappers has the flash over Patagonia, in a record that does not mention the
+different position in the CNEOS list. We conclude that both records describe the same event
+and that the letter E in the CNEOS list is very probably an error for W.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+CNEOS publishes a list of fireballs detected by U.S.\ Government sensors, with time,
+position, altitude and energy for most events \cite{cneos}. It is the main public record of
+the impacts of metre-sized objects, and their orbits and strengths have been derived from it
+\cite{brown2016}. CNEOS does not verify the events and recommends using the list together
+with independent observations \cite{cneos}.
+
+For the Americas and the neighbouring oceans there is an independent record. The
+Geostationary Lightning Mappers (GLM) on the weather satellites GOES-16 to GOES-19 take an
+image of nearly a third of the Earth's surface every 2~ms, in a narrow band at 777.4~nm in
+which lightning is bright \cite{morris2022}. They also record fireballs
+\cite{jenniskens2018}, and NASA's Asteroid Threat Assessment Project publishes a list of
+those found in the data \cite{glmlist,smith2021,smith2026}. We call it the mapper list.
+
+This paper compares the two records of the fireball of 28 April 2025, 15:01:15 UT. The CNEOS
+list places it over the southern Indian Ocean. Less than a second from the listed time the
+lightning mapper on GOES-19 recorded a flash over Patagonia in southern Argentina. The two
+positions are
+\[
+  45.1\degr\mathrm{S},\ 67.3\degr\mathrm{E}\quad\text{(CNEOS list)}\qquad\text{and}\qquad
+  45.2\degr\mathrm{S},\ 67.3\degr\mathrm{W}\quad\text{(GOES-19)},
+\]
+about 9050~km apart. The numbers agree to $0.1\degr$, and the letter of the longitude is
+different.
+
+\begin{result}\label{res:main}
+The flash has the position, the time and the brightness that the CNEOS entry would let us
+expect if the longitude were $67.3\degr$W. At the mirrored positions of 220 entries, which
+result when one or both letters are changed, we found no other flash. Chance, lightning,
+reflected sunlight and a fault of the sensor do not explain it. The longitude in the CNEOS
+list therefore very probably has the wrong letter.
+\end{result}
+
+\paragraph{Earlier work.} The flash was known before this paper. The mapper list, to which
+CNEOS refers its readers \cite{cneos}, has it at $45.48\degr$S, $67.19\degr$W, in a record
+whose identifier carries the date 2 May 2025 \cite{glmlist}. The record names U.S.\
+Government sensors as another source and does not mention that the positions differ.
+
+Differences between the two lists have been studied before. Duran and Loeb \cite{duran2026}
+matched 130 events within 60~s and 300~km, a limit that the present event exceeds, and found
+differences of more than 100~km for 7 of 125. Davis \cite{davis2026} matched 135 of the 157
+CNEOS events inside the view of the satellites and none outside it, where the listed
+position of the present event lies. Wilson et al.\ \cite{wilson2025} examined the difference
+for the fireball of 4 April 2019 with infrasound, which was more consistent with the
+lightning mapper. Camera data showed one listed position to be about 100~km off, while most
+others were right \cite{devillepoix2019}.
+
+Wrong signs are known among the velocities of the list. Pe\~na-Asensio et al.\ attributed
+that of 7 October 2008 to a typing error \cite{pena2022} and later found no second case
+\cite{pena2025}. Davis \cite{davis2026} describes a sign that CNEOS reversed for the
+fireball of 12 February 2025, and five entries with an upward velocity, which may have a
+wrong sign or hemisphere. The present entry has no velocity. We found no earlier report that
+its longitude is wrong, but could open only the abstract of \cite{smith2026}.
+
+\section{The entry and the flash}\label{sec:records}
+
+\subsection{The entry}\label{sec:entry}
+
+The CNEOS entry gives the time 15:01:15~UT, the position $45.1\degr$S, $67.3\degr$E, an
+altitude of 31.4~km, a radiated energy of $3.4\times10^{10}$~J and an impact energy of
+0.12~kt (kilotons of TNT). The listed time is that of the peak brightness \cite{cneos}. The
+list has no other event on that day. Copies of the list of 28 May 2025, 29 June 2025 and 24
+December 2026 give the same position, but the revision of 23 June 2025 \cite{notes} changed
+no entry after 3 June 2024.
+
+The same revision changed the letter of three other longitudes, those of 29 December 2004,
+28~November 2014 and 20 March 2023. Only the last falls into the time of the lightning
+mappers. It stood at $132.6\degr$E in May 2025 and at $132.6\degr$W in June, and the mapper
+list has it at $23.8\degr$S, $133.0\degr$W. An error of this kind has therefore occurred in
+the list before. Davis \cite{davis2026} counts seven events that moved by 4 to 22 minutes or
+changed hemisphere between versions of the list.
+
+\subsection{The flash}\label{sec:flash}
+
+The public files of the lightning mappers \cite{noaagoes} contain groups, which are clusters
+of neighbouring bright pixels in one image, each with a time, a position and an energy
+\cite{rumpf2019}. A pixel covers 8 to 14~km on the ground, and the times are corrected for
+the travel time of the light \cite{morris2022}.
+
+From 15:01:14.37 to 15:01:14.83~UT GOES-19 recorded light over Patagonia
+(Figure~\ref{fig:flash}). In the longest unbroken part, which lasts 0.43~s and consists of
+214 groups, each group follows the previous one within three images. The brightest image is
+that of 15:01:14.60~UT, 0.40~s before the listed time. The median position of the groups is
+$45.46\degr$S, $67.19\degr$W. Eight faint groups 0.9~s before the start of this light, 11~km
+away, hold a fraction of 0.0006 of the energy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/flash.pdf}
+\caption{(a) The flash recorded by GOES-19 (filled circle), the listed position (open
+circle) and the edge of the area from which the satellite is above the horizon. (b) The
+groups of light as recorded (dots) and their median position after the correction for the
+altitude of 31.4~km (filled circle). The cross marks the listed position with W in place of
+E. (c) Energy received at the satellite in each image. The grey band is the listed time,
+which is given to the second.}
+\label{fig:flash}
+\end{figure}
+
+\subsection{The mapper list}\label{sec:list}
+
+The mapper list has the event at 15:01:14.60~UT and $45.48\degr$S, $67.19\degr$W
+(Table~\ref{tab:positions}) and classifies it as a bolide, which is a bright fireball, with
+high confidence \cite{glmlist}. NASA's program found the flash in the data of the satellite
+by itself \cite{glmlist,smith2021}, and only the remark on U.S.\ Government sensors goes
+back to the CNEOS list. The program's report of 1 May 2025 agrees with
+Section~\ref{sec:flash} in the median position and gives a duration of 0.455~s.
+
+\begin{table}[!b]
+\centering
+\caption{The event in the two lists and in the data of GOES-19, with the distance from
+$45.1\degr$S, $67.3\degr$W, the listed position with W in place of E. All distances refer to
+the WGS84 ellipsoid.}
+\label{tab:positions}
+\small
+\begin{tabular}{@{}llccr@{}}
+\toprule
+Source & Time (UT) & Latitude & Longitude & Distance (km)\\
+\midrule
+CNEOS list                      & 15:01:15    & $45.1\degr$S  & $67.3\degr$E  & 9061\\
+Mapper list                     & 15:01:14.60 & $45.48\degr$S & $67.19\degr$W & 43\\
+GOES-19, as recorded            & 15:01:14.60 & $45.46\degr$S & $67.19\degr$W & 41\\
+GOES-19, corrected for altitude & 15:01:14.60 & $45.21\degr$S & $67.26\degr$W & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The remark appears in 109 records, each with a CNEOS entry within 10~s. In 22 of them the
+position is copied from CNEOS, but not in that of 28 April 2025. Of the other 87 positions
+85 lie within 144~km of the CNEOS value, one is 365~km away and that of the present event
+9020~km.
+
+\section{Position}\label{sec:position}
+
+At the listed position GOES-19 is $41\degr$ below the horizon and cannot have seen a light
+there.
+
+The files of the mapper give the point where the line of sight meets a surface that lies,
+since October 2018, 14~km above the equator and 6~km above the poles, about the height of
+cloud tops \cite{rumpf2019,virts2020}. A fireball shines higher up, and its recorded
+position is therefore too far from the satellite. We move this position along the line of
+sight to the listed altitude. We tested this on 135 views of 107 other fireballs since
+November 2018 with a listed altitude, where a view is one fireball recorded by one
+satellite. The median distance from the listed position is 28~km before the correction and
+8~km after it, and 128 of the 135 corrected positions lie within 31~km. We added the
+correction after the search of Section~\ref{sec:search}, which used the positions as
+recorded.
+
+For the flash of 28 April 2025 the corrected position is $45.21\degr$S, $67.26\degr$W, 75~km
+north of the city of Comodoro Rivadavia. It lies 13~km from $45.1\degr$S, $67.3\degr$W, and
+35 of the 135 other views are off by as much or more. The altitude comes from the CNEOS
+entry itself, because a single satellite does not measure it. The choice between the two
+longitudes does not depend on the altitude, since the position as recorded is already within
+41~km of $45.1\degr$S, $67.3\degr$W.
+
+\section{Comparison with other fireballs}\label{sec:comparison}
+
+We measured the flashes of other fireballs of the CNEOS list in the same way. For each entry
+since 18 December 2017 we used every view in which the satellite stood less than $68\degr$
+from the vertical at a latitude below $54\degr$, and looked for the longest unbroken glow
+within 150~km of the listed position and 5~s of the listed time. A glow of 0.25~s or longer
+counts as a flash. We set this limit with 28 views from 2019 to 2021, in which the shortest
+glow lasts 0.36~s, before we examined any mirrored position.
+
+A flash is present in 157 of 170 views, and these 157 show 125 different fireballs. One of
+the other 13 views is that of 15 November 2018, where the flash lies 365~km from the listed
+position \cite{glmlist}. Table~\ref{tab:comparison} compares the flash of 28 April 2025 with
+the 157 others. As a measure of brightness we use the light received at the satellite,
+multiplied by the square of the distance and divided by the radiated energy in the CNEOS
+list. The flash is ordinary in length and brightness. Its brightest moment comes early, and
+only 8 of the 157 views are as early. The difference of 0.40~s is smaller than the second to
+which the listed time is given.
+
+\begin{table}[t]
+\centering
+\caption{The flash of 28 April 2025 and 157 views of other fireballs at their listed
+positions. Nine tenths of the others lie between low and high, and the last column counts those with an equal or lower value. The light per listed energy is scaled to a median
+of 1.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & This flash & Low & Median & High & As low\\
+\midrule
+Longest unbroken glow (s)                   & 0.43    & 0.33    & 0.65 & 1.62 & 27\\
+Brightest moment after the listed time (s) & $-0.40$ & $-0.37$ & 0.38 & 1.31 & 8\\
+Light per listed energy                     & 1.34    & 0.31    & 1.00 & 4.82 & 99\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Search and chance}\label{sec:search}
+
+We found the flash in a systematic search. Wrong letters turn a position into its mirror
+image across the equator, the prime meridian or both. The 317 entries with a position since
+18 December 2017 have 937 mirrored positions at least 400~km from the listed one. These give
+428 views, 419 of them with data in NOAA's archive, from 220 entries. With the criterion of
+Section~\ref{sec:comparison}, only the view of the present event contains a flash. The next
+longest glow lasts 0.05~s.
+
+To measure the effect of chance, we applied the criterion where position and time do not
+match. We took the listed and mirrored positions of all entries one, two and three hours
+before and after the listed times, and at each listed time those at least 400~km from the
+four positions of its own entry. These 1,147,750 trials gave 15 flashes, all in 3 of 3676
+windows of 10~s. For 419 views we expect 0.0055 flashes. This rests on only three such
+windows. If 0.014 or more were expected, 19 of 20 such tests would show more than three.
+
+A second estimate uses the 11,611 fireballs of the mapper list. We added it after the result
+was known. The list has 175 fireballs that lie within 150~km of a mirrored position and fall
+between one hour and 200 days before or after the corresponding entry. If they are spread
+evenly, $5.1\times10^{-5}$ are expected in all within 5~s of the entries, and one was found.
+
+\section{Other explanations}\label{sec:other}
+
+Lightning is excluded because there was no thundercloud. In the image that GOES-19 took at
+15:00~UT the lowest infrared temperature within 50~km of the flash is $+9.7\degr$C, far too
+warm for a thundercloud, and the band for high clouds shows a reflectance of at most 0.002.
+Apart from the eight faint groups the nearest other light in the 40~s of data is 2562~km
+away.
+
+Water could reflect sunlight to the satellite only from a surface tilted by $57\degr$. The
+548 other groups within 5~s contain no unbroken glow of more than 0.10~s, which speaks
+against a fault of the sensor. Two fireballs at the same moment, one at each place, are
+improbable (Section~\ref{sec:search}).
+
+Two further searches were inconclusive. The images of GOES-19 from 14:40 to 15:30~UT do not
+meet the criterion that we had set for a dust trail, but the trail may be too faint. The
+other search used open recordings of infrasound, sound below the range of hearing
+\cite{imsdata}. For the listed position we took four stations around the Indian Ocean, and
+for Patagonia that on Tristan da Cunha, each in six frequency bands. In two of these 30
+cases the strongest signal of the day from the expected direction falls into the time when
+sound from the place would arrive at 0.27 to 0.34~km/s. By chance we expect 0.8 such cases
+among the 24 for the listed position and 0.2 among the 6 for Patagonia. Slower arrivals,
+down to 0.22~km/s, would add one weak case, for the listed position, where chance adds 0.9.
+At Shannon in Australia, 4290~km from the listed position, a wave packet between 0.35 and
+0.70~Hz came from $234\degr$ at 18:58:36~UT, where $239\degr$ are expected. Its mean speed
+of 0.30~km/s and its frequency suit a fireball of this energy \cite{wilson2025}. We do not
+count it as an arrival, because 26 packets of that day in this band are stronger, 24 of them
+from $204\degr$ to $231\degr$. The packet on Tristan da Cunha is weaker. Of three stronger
+fireballs over the southern Indian Ocean only two gave such a case at Shannon (0.6
+expected), each the strongest signal of its day from any direction, so the lack of a clear
+arrival says little.
+
+\section{Limitations}\label{sec:limits}
+
+The original data of the U.S.\ Government sensors are not public. CNEOS offers no
+light-curve report of an event after 3 June 2024 \cite{cneos}. That the letter is wrong
+follows from the agreement in time, position and brightness. We do not know at which step
+the error arose.
+
+Only one satellite recorded the flash. It fell at noon local time over land, 75~km from a
+city, but we found no report of it in the regional news or among the public witness reports
+of the International Meteor Organization. The early time of its brightest moment is
+unexplained, and we do not know whether the faint light 0.9~s before it belongs to the
+fireball. The packet at Shannon is the only observation we found that would fit the listed
+position. The search tested 220 of the 317 entries for wrong letters, and not for wrong
+digits.
+
+The original detection would show which letter is right. The longitudes $67.3\degr$E and
+$67.3\degr$W correspond to opposite signs of the second Earth-fixed coordinate, $+4181$ and
+$-4181$~km at the listed altitude. The result would be disproved by a signal from the listed
+position at 15:01:15~UT, for example in infrasound from Kerguelen, which the archive we used
+does not hold.
+
+\section{Data and verification}\label{sec:verification}
+
+The program \code{verify.py} recomputes the numbers in this paper from the files in
+\code{data/} and compares them with the printed values. It does not repeat the searches for
+a dust trail and for infrasound. The lightning mapper files of the event are included
+unchanged, the cloud images as sections, and the other measurements that it uses as tables.
+The expected output is in \code{verification.txt}, and all files are at
+\href{https://github.com/ZachL111/patagonia-fireball-longitude}{\mbox{github.com/ZachL111/patagonia-fireball-longitude}}.
+
+\paragraph{Data and acknowledgements.} The fireball list comes from CNEOS at NASA's Jet
+Propulsion Laboratory, earlier versions of the list from the Internet Archive. NOAA
+Geostationary Operational Environmental Satellites (GOES) 16, 17, 18 \& 19 was accessed on
+24 December 2026 from \url{https://registry.opendata.aws/noaa-goes}. This research has made
+use of the \href{https://neo-bolide.ndc.nasa.gov/}{\mbox{neo-bolide.ndc.nasa.gov}} website,
+which was developed and operated by NASA's Asteroid Threat Assessment Project thanks to
+funding from NASA's Planetary Defense Coordination Office. The infrasound recordings were
+accessed from the NSF NGF data archive operated by EarthScope Consortium (NSF award
+2435260), networks AU and IM. Sources, terms and details are in \code{data/README.md}.
+
+\section*{AI assistance and verification}
+
+This is an unrefereed preprint and has not undergone human peer review. Zachary J.\ Lewis is
+the sole author. The author credits Claude Opus 5.6 and Claude Fable 5.2 (Anthropic) as AI
+research assistants. AI tools helped find the discrepancy, write the analysis code and
+prepare the manuscript. The checks in \code{verify.py} cover the arithmetic and the stated
+comparisons, not the correctness of the source data.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{brown2016}
+P.~Brown, P.~Wiegert, D.~Clark, and E.~Tagliaferri,
+\emph{Orbital and physical characteristics of meter-scale impactors from airburst observations},
+Icarus \textbf{266} (2016), 96--111.
+\href{https://doi.org/10.1016/j.icarus.2015.11.022}{doi:10.1016/j.icarus.2015.11.022}.
+
+\bibitem{davis2026}
+J.~W. Davis,
+\emph{Checking NASA: exact checks on public space data},
+version~2, Zenodo, 21 December 2026.
+\href{https://doi.org/10.5281/zenodo.25095930}{doi:10.5281/zenodo.25095930}.
+
+\bibitem{devillepoix2019}
+H.~A.~R. Devillepoix et al.,
+\emph{Observation of metre-scale impactors by the Desert Fireball Network},
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{483} (2019), 5166--5178.
+\href{https://doi.org/10.1093/mnras/sty3442}{doi:10.1093/mnras/sty3442}.
+
+\bibitem{duran2026}
+V.~Duran and A.~Loeb,
+\emph{Calibration of CNEOS fireball velocities and the robustness of nominally hyperbolic events},
+New Astron.\ \textbf{131} (2027), 102688.
+\href{https://doi.org/10.1016/j.newast.2026.102688}{doi:10.1016/j.newast.2026.102688}.
+
+\bibitem{noaagoes}
+GOES-R Algorithm Working Group and GOES-R Series Program,
+\emph{NOAA GOES-R Series Geostationary Lightning Mapper (GLM) Level 2 Lightning Detection: Events, Groups, and Flashes} (2018),
+\href{https://doi.org/10.7289/V5KH0KK6}{doi:10.7289/V5KH0KK6}, and
+\emph{NOAA GOES-R Series Advanced Baseline Imager (ABI) Level 2 Cloud and Moisture Imagery Products (CMIP)} (2017),
+\href{https://doi.org/10.7289/V5736P36}{doi:10.7289/V5736P36},
+NOAA National Centers for Environmental Information, read 24 December 2026.
+
+\bibitem{jenniskens2018}
+P.~Jenniskens et al.,
+\emph{Detection of meteoroid impacts by the Geostationary Lightning Mapper on the GOES-16 satellite},
+Meteorit.\ Planet.\ Sci.\ \textbf{53} (2018), 2445--2469.
+\href{https://doi.org/10.1111/maps.13137}{doi:10.1111/maps.13137}.
+
+\bibitem{morris2022}
+R.~L. Morris, J.~C. Smith, J.~L. Dotson, E.~C. Stern, and R.~S. Longenbaugh,
+\emph{Correction and calibration of atmospheric impact observations in GOES GLM data},
+Meteorit.\ Planet.\ Sci.\ \textbf{57} (2022), 2229--2247.
+\href{https://doi.org/10.1111/maps.13926}{doi:10.1111/maps.13926}.
+
+\bibitem{glmlist}
+NASA Asteroid Threat Assessment Project,
+\emph{Bolide Detections from Geostationary Lightning Mapper},
+\href{https://neo-bolide.ndc.nasa.gov/}{neo-bolide.ndc.nasa.gov}, read 24 December 2026, with the
+\href{https://neo-bolide.ndc.nasa.gov/\#/eventdetail/68142e608905d8d2a08bdc90}{record of 28 April 2025}
+and its
+\href{https://neo-bolide.ndc.nasa.gov/pdfs/G19_2025-04-28_15h01m14.615_-45.459_-67.192_1920251181501146001.pdf}{detection report}.
+
+\bibitem{cneos}
+NASA/JPL Center for Near Earth Object Studies,
+\emph{Fireball and Bolide Data}, \href{https://cneos.jpl.nasa.gov/fireballs/}{cneos.jpl.nasa.gov/\allowbreak fireballs}, read 24 December 2026.
+
+\bibitem{notes}
+NASA/JPL Center for Near Earth Object Studies,
+\emph{Fireballs: Operational Notes}, entry of 23 June 2025, \href{https://cneos.jpl.nasa.gov/fireballs/notes.html}{cneos.jpl.nasa.gov/\allowbreak fireballs/\allowbreak notes.html}, read 24 December 2026.
+
+\bibitem{pena2022}
+E.~Pe\~na-Asensio, J.~M. Trigo-Rodr\'{\i}guez, and A.~Rimola,
+\emph{Orbital Characterization of Superbolides Observed from Space: Dynamical Association with Near-Earth Objects,
+Meteoroid Streams, and Identification of Hyperbolic Meteoroids},
+Astron.\ J.\ \textbf{164} (2022), 76.
+\href{https://doi.org/10.3847/1538-3881/ac75d2}{doi:10.3847/1538-3881/ac75d2}.
+
+\bibitem{pena2025}
+E.~Pe\~na-Asensio, H.~Socas-Navarro, and D.~Z. Seligman,
+\emph{Error dependencies in the space-based CNEOS fireball database},
+Astron.\ Astrophys.\ \textbf{701} (2025), A202.
+\href{https://doi.org/10.1051/0004-6361/202554224}{doi:10.1051/0004-6361/202554224}.
+
+\bibitem{rumpf2019}
+C.~M. Rumpf, R.~S. Longenbaugh, C.~E. Henze, J.~C. Chavez, and D.~L. Mathias,
+\emph{An Algorithmic Approach for Detecting Bolides with the Geostationary Lightning Mapper},
+Sensors \textbf{19} (2019), 1008.
+\href{https://doi.org/10.3390/s19051008}{doi:10.3390/s19051008}.
+
+\bibitem{smith2021}
+J.~C. Smith et al.,
+\emph{An automated bolide detection pipeline for GOES GLM},
+Icarus \textbf{368} (2021), 114576.
+\href{https://doi.org/10.1016/j.icarus.2021.114576}{doi:10.1016/j.icarus.2021.114576}.
+
+\bibitem{smith2026}
+J.~C. Smith et al.,
+\emph{Finding Fireballs in Lightning: A Daily Pipeline to Find Meteors in Weather Satellite Data},
+Earth Space Sci.\ \textbf{13} (2026), e2025EA004896.
+\href{https://doi.org/10.1029/2025EA004896}{doi:10.1029/2025EA004896}.
+
+\bibitem{imsdata}
+Various Institutions,
+\emph{International Miscellaneous Stations}, network IM, International Federation of Digital Seismograph Networks (1965),
+\href{https://doi.org/10.7914/vefq-vh75}{doi:10.7914/vefq-vh75}, and Geoscience Australia,
+\emph{Australian National Seismograph Network Data Collection}, network AU (2021),
+\href{https://doi.org/10.26186/144675}{doi:10.26186/144675}.
+
+\bibitem{virts2020}
+K.~S. Virts and W.~J. Koshak,
+\emph{Mitigation of Geostationary Lightning Mapper Geolocation Errors},
+J.\ Atmos.\ Oceanic Technol.\ \textbf{37} (2020), 1725--1736.
+\href{https://doi.org/10.1175/JTECH-D-19-0100.1}{doi:10.1175/JTECH-D-19-0100.1}.
+
+\bibitem{wilson2025}
+T.~C. Wilson, E.~A. Silber, T.~A. Colston, B.~R. Elbing, and T.~R. Edwards,
+\emph{Bolide Infrasound Signal Morphology and Yield Estimates: A Case Study of Two Events Detected by a Dense Acoustic Sensor Network},
+Astron.\ J.\ \textbf{169} (2025), 223.
+\href{https://doi.org/10.3847/1538-3881/adbb70}{doi:10.3847/1538-3881/adbb70}.
+
+\end{thebibliography}
+}
+
+\end{document}

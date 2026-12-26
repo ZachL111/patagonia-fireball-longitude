@@ -1,0 +1,79 @@
+Section 2.1. The entry
+  [PASS] 45.1 S 67.3 E, altitude 31.4 km, 3.4 x 10^10 J radiated, 0.12 kt
+  [PASS] the only entry of 28 April 2025
+  [PASS] the same position in the copies of 28 May 2025, 29 June 2025 and 24 December 2026
+  [PASS] no entry after 2024-06-03 changed between May and June 2025, 38 are later
+  [PASS] a letter changed between May and June 2025: 29 December 2004, 28 November 2014, 20 March 2023
+  [PASS] 20 March 2023: 23.7 S 132.6 E in May 2025, 23.7 S 132.6 W in June 2025, 23.8 S 133.0 W from the
+         lightning mappers
+
+Section 2.2. The flash
+  [PASS] light from 15:01:14.37 to 15:01:14.83 UT, 0.46 s
+  [PASS] longest unbroken part 0.43 s, 214 groups
+  [PASS] brightest at 15:01:14.60 UT, 0.40 s before the listed time
+  [PASS] position as recorded 45.46 S 67.19 W, 9022 km from the listed position
+  [PASS] 8 faint groups 0.9 s earlier, 11 km away, hold 0.0006 of the light
+
+Section 2.3. NASA's list of fireballs seen by the lightning mappers
+  [PASS] 15:01:14.60 UT, 45.48 S 67.19 W, 0.455 s, class Bolide, confidence high
+  [PASS] found by: forest (NASA's random forest classifier)
+  [PASS] its identifier carries the date 02 May 2025
+  [PASS] 43 km from 45.1 S 67.3 W, which is 9061 km from the listed position
+  [PASS] 109 records name U.S. Government sensors, all with a CNEOS entry within 10 s; in 22 of them the
+         position is a copy of the CNEOS value
+  [PASS] of the other 87 positions 85 are up to 144 km from the CNEOS value, one is 365 km away and that of 28
+         April 2025 9020 km
+
+Section 3. Position
+  [PASS] at the listed position GOES-19 is 41 degrees below the horizon
+  [PASS] 135 views of 107 other fireballs: median distance from the listed position 28 km as recorded, 8 km
+         after correction, 128 positions within 31 km
+  [PASS] corrected position 45.21 S 67.26 W, 13 km from 45.1 S 67.3 W (41 km as recorded) and about 9050 km
+         from the listed position
+  [PASS] 35 of the 135 views are off by as much or more
+  [PASS] 75 km from Comodoro Rivadavia
+
+Section 4. Comparison with other fireballs (this flash; then low, median and high of the others, as in Table 2)
+  [PASS] a flash at the listed position in 157 of 170 views, 125 fireballs
+  [PASS] 15 November 2018: no glow at the listed position, flash 365 km away in NASA's list
+  [PASS] shortest glow of the 28 views (2019-12 to 2021-10, at least 0.1 kt) on which the limit of 0.25 s was
+         set: 0.36 s
+  [PASS] longest glow in s: 0.43; 0.33, 0.65 and 1.62; 27 of 157 are as short
+  [PASS] brightest moment, s after the listed time: -0.40; -0.37, 0.38 and 1.31; 8 of 157 are as early
+  [PASS] light per listed energy, median = 1: 1.34; 0.31, 1.00 and 4.82; 99 of 157 are as faint
+
+Section 5. The search and the chance of a coincidence
+  [PASS] 317 entries with a position have 937 mirrored positions; 428 views, 419 of them with data, for 220
+         entries
+  [PASS] one flash among them, 0.43 s on 2025-04-28 15:01:15; the next longest glow lasts 0.05 s
+  [PASS] control: 15 flashes at 1,147,750 positions, in 3 of 3676 windows; expected in the search 0.0055,
+         upper limit 0.014
+  [PASS] NASA's list of 11,611 fireballs: 1 at a mirrored position within 5 s, 175 within 200 days, 5.1e-05
+         expected within 5 s
+
+Section 6. Other explanations
+  [PASS] lightning: lowest infrared temperature within 50 km +9.7 C, reflectance of high cloud at most 0.002
+  [PASS] the nearest other light in 40 s is 2562 km away
+  [PASS] sensor fault: 548 other groups within 5 s, longest glow among them 0.10 s
+  [PASS] sunlight: a mirror would have to be tilted by 57 degrees
+  [PASS] infrasound from the listed position: strongest signal of the day in the arrival time in 1 of 24
+         cases, 0.8 expected by chance
+  [PASS] signal (expected direction in brackets): Shannon, 18:58:36 UT, 0.35-0.70 Hz, from 234 (239), 4286 km
+         at 0.30 km/s, 26 stronger
+  [PASS] infrasound from Patagonia: strongest signal of the day in the arrival time in 1 of 6 cases, 0.2
+         expected by chance
+  [PASS] signal (expected direction in brackets): Tristan da Cunha, 19:27:21 UT, 1.00-2.00 Hz, from 246 (241),
+         4607 km at 0.29 km/s, 272 stronger
+  [PASS] infrasound from 3 fireballs of 0.17 to 0.27 kt, Shannon only: strongest signal of the day in the
+         arrival time in 2 of 18 cases, 0.6 expected by chance
+  [PASS] signal (expected direction in brackets): Shannon, 11:42:14 UT, 1.00-2.00 Hz, from 234 (233), 3799 km
+         at 0.27 km/s, 0 stronger
+  [PASS] signal (expected direction in brackets): Shannon, 10:36:51 UT, 0.70-1.40 Hz, from 243 (247), 3542 km
+         at 0.31 km/s, 0 stronger
+  [PASS] at 0.22 to 0.27 km/s 1 more case for the listed position, 0.9 expected by chance
+  [PASS] Shannon, 28 April 2025, 0.35-0.70 Hz: 26 stronger packets, 24 of them from 204 to 231 degrees
+
+Section 7. Limits
+  [PASS] second Earth-fixed coordinate: +4181 km for 67.3 E, -4181 km for 67.3 W
+
+46 of 46 checks passed

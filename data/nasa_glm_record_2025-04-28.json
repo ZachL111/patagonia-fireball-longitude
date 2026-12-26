@@ -1,0 +1,18 @@
+{
+ "_id": "68142e608905d8d2a08bdc90",
+ "datetime": 1745852474601,
+ "latitude": -45.47734260559082,
+ "longitude": -67.18772888183594,
+ "detectedBy": "GLM-19",
+ "howFound": {
+  "GLM-19": [
+   "forest"
+  ]
+ },
+ "confidenceRating": "high",
+ "lightcurveStructure": "very good",
+ "nearbyLightningActivity": "isolated",
+ "otherDetectingSources": "USG",
+ "humanClassification": "Bolide",
+ "duration": 0.455099
+}
